@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="./Молодой человек в стильной рубашке.png">
+  <title>Asrorxon — Interaktiv</title>
+  <meta name="description" content="Oddiy, chiroyli va interaktiv veb-sahifa: tasodifiy qiziq faktlar, rangli karta va animatsiya." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#94a3b8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:linear-gradient(120deg,#071029 0%, #071326 35%, #07112a 100%);color:#e6eef8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .wrap{width:100%;max-width:920px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:#041025;box-shadow:0 8px 30px rgba(124,58,237,0.25)}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    @media(max-width:820px){.grid{grid-template-columns:1fr} .aside{order:-1}}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+    .fact{font-size:18px;line-height:1.4;margin:10px 0 18px}
+    .meta{display:flex;gap:8px;align-items:center}
+    .btn{appearance:none;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#041025}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .color-strip{height:6px;border-radius:6px;overflow:hidden;margin-top:12px}
+    .colors{height:6px;background:linear-gradient(90deg,#ffb86b,#ff7ab6,#7c3aed,#06b6d4);display:block}
+
+    .pulse{display:inline-block;padding:8px;border-radius:999px;background:linear-gradient(90deg,#ffffff14,#ffffff08);}
+
+    /* little animation */
+    .card .spark{position:absolute;right:24px;top:24px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff, transparent 40%);filter:blur(6px);opacity:0.9;transform:translateY(0);animation:floaty 6s infinite}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    .aside .preview{height:220px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#081022}
+    .share{display:flex;gap:8px;flex-wrap:wrap}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">QZ</div>
+      <div>
+        <h1>Qiziq Faktlar — Interaktiv</h1>
+        <p class="lead small">Har bosganingizda yangi fakt, chiroyli karta va kichik animatsiya.</p>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card" style="position:relative;overflow:hidden">
+        <div class="spark" aria-hidden></div>
+        <div id="factBox">
+          <div class="meta">
+            <span class="pulse">Tasodifiy</span>
+            <div style="flex:1"></div>
+            <span class="small" id="factSource">manba: mahalliy</span>
+          </div>
+
+          <p class="fact" id="theFact">Tugatish uchun tugmani bosing — yangi qiziq fakt hamda vizual karta paydo bo‘ladi.</p>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="newFact">Yangi fakt</button>
+            <button class="btn btn-ghost" id="copyBtn">Nusxa olish</button>
+            <button class="btn btn-ghost" id="speakBtn">O‘qib ber</button>
+          </div>
+
+          <div class="color-strip" aria-hidden>
+            <span class="colors" id="colors"></span>
+          </div>
+        </div>
+
+        <footer>
+          <div class="small">Bu oddiy demo. Keyingi qadamlar: saqlash, ovozli izohlar, yoki animatsiyalar qo‘shish.</div>
+        </footer>
+      </div>
+
+      <aside class="aside">
+        <div class="card">
+          <div class="preview" id="previewCard" style="background:linear-gradient(135deg,#ffb86b44,#7c3aed44);width:100%;height:220px;color:#041022;flex-direction:column;padding:18px;">
+            <strong id="previewTitle">Qiziq Fakt</strong>
+            <div id="previewText" style="margin-top:10px;max-height:120px;overflow:auto">Fakt shu yerda chiqadi: uni saqlab yoki link qilib do‘stlaringizga jo‘natishingiz mumkin.</div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between">
+            <div class="small">Hozirgi rang:</div>
+            <div class="share">
+              <button class="btn btn-ghost" id="downloadBtn">Rasm sifatida saqlash</button>
+              <button class="btn btn-ghost" id="tweetBtn">Share</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const facts = [
+      "Odam ko‘zlari o‘rtacha 10 million rang tonini farqlaydi.",
+      "Dengiz shoxlari (starfish) quyi qismida ham tili yo‘q — lekin ular sezish uchun yuzasida receptorlarga ega.",
+      "Ari surati (honeybee) qaytib kelgan joyni xotirada 5 yilgacha saqlashi mumkin.",
+      "'Kafe' so‘zining kelib chiqishi arabcha 'qahwa' so‘zidan olingan.",
+      "Bir parcha oltinga 24 karat deyiladi — bu sof oltin degani emas, balki metall tarkibining darajasi.",
+      "Yer palapartishining qalinligi (atmosfera) quyosh nuri orqali 8 daqiqada yetadi.",
+      "Baliq suvsiz bir necha daqiqa (turi va sharoitga bog‘liq) saqlanib qolishi mumkin, lekin ko‘pchiligi kislorodsiz o‘lishadi.",
+      "Kosmosda ovqat pishirish qiyin — mikroto‘lqinlar yoki konvektsiya boshqacha ishlaydi.",
+      "Insonning tana harorati odatda ~36.6°C, lekin bunday o‘rtacha qiymat mamlakat va shaxsga qarab farq qiladi.",
+      "Odam miyasi energiyaning taxminan 20% ini ishlatadi, lekin tana vazni faqat 2% dan kamini tashkil etadi."
+    ];
+
+    function rand(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+    const theFactEl = document.getElementById('theFact');
+    const previewText = document.getElementById('previewText');
+    const previewTitle = document.getElementById('previewTitle');
+    const colorsEl = document.getElementById('colors');
+    const factSource = document.getElementById('factSource');
+
+    function updateUI(){
+      const fact = rand(facts);
+      theFactEl.textContent = fact;
+      previewText.textContent = fact;
+      previewTitle.textContent = 'Qiziq Fakt';
+      factSource.textContent = 'manba: ichki bazadan';
+
+      // randomize gradient
+      const gradients = [
+        'linear-gradient(135deg,#ffb86b44,#7c3aed44)',
+        'linear-gradient(135deg,#06b6d444,#7c3aed44)',
+        'linear-gradient(135deg,#ff7ab644,#06b6d444)',
+        'linear-gradient(135deg,#ffd6a544,#7c3aed44)'
+      ];
+      document.getElementById('previewCard').style.background = rand(gradients);
+
+      // color strip width 
+      colorsEl.style.width = (30 + Math.random()*70) + '%';
+    }
+
+    document.getElementById('newFact').addEventListener('click', ()=>{
+      updateUI();
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      try{await navigator.clipboard.writeText(theFactEl.textContent); alert('Fakt nusxalandi!')}
+      catch(e){alert('Clipboardga yozishda xatolik. Brauzer ruxsatlarini tekshiring.')}
+    });
+
+    document.getElementById('speakBtn').addEventListener('click', ()=>{
+      if('speechSynthesis' in window){
+        const u = new SpeechSynthesisUtterance(theFactEl.textContent);
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+      } else alert('Brauzeringizda ovozli o‘qish qo‘llab-quvvatlanmaydi.');
+    });
+
+    // basic "download as PNG" using html2canvas-like approach is big; we'll offer a minimal vector fallback
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const text = previewText.textContent;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='#ffb86b'/><stop offset='1' stop-color='#7c3aed'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><text x='60' y='180' font-family='sans-serif' font-size='36' fill='#041022' style='white-space:pre-wrap'>${text.replace(/&/g,'&amp;')}</text></svg>`;
+      const blob = new Blob([svg],{type:'image/svg+xml'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'qiziq-fakt.svg'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('tweetBtn').addEventListener('click', ()=>{
+      const url = encodeURIComponent(location.href);
+      const text = encodeURIComponent(theFactEl.textContent + ' — manba: Qiziq Fakt');
+      window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`,'_blank');
+    });
+
+    // initial
+    updateUI();
+  </script>
+</body>
+</html>
